@@ -1,6 +1,16 @@
 from django.db import models
+from web_designers.models import WebDesigner
+
 
 class WebItem(models.Model):
+    designer = models.ForeignKey(
+        WebDesigner,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='items'
+    )
+
     product_name = models.CharField(max_length=200)
     description = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)

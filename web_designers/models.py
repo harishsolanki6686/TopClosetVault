@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class WebDesigner(models.Model):
     designer_name = models.CharField(max_length=150)
     brand_name = models.CharField(max_length=150)
